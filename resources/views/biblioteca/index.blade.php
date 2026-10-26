@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão de Biblioteca</title>
-     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
-<body class="bg-light p-4">
+<body class="bg-danger p-4">
     <div class="container bg-white p-4 rounded shadow-sm">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <h1 class="mb-0">📚 Painel da Biblioteca</h1>
@@ -61,7 +62,7 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <input type="number" name="ano_publicacao" class="form-control" placeholder="Ano" required>
+                            <input type="number" min="0" name="ano_publicacao" class="form-control" placeholder="Ano" required>
                         </div>
                         <div class="col-12 mt-2">
                             <button type="submit" class="btn btn-success w-100">Cadastrar Livro</button>
@@ -76,11 +77,11 @@
         <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
-                    <th>Título</th>
-                    <th>Autor</th>
-                    <th>Ano</th>
-                    <th>Status</th>
-                    <th>Ações</th>
+                    <th class="bg-info">Título</th>
+                    <th class="bg-info">Autor</th>
+                    <th class="bg-info">Ano</th>
+                    <th class="bg-info">Status</th>
+                    <th class="bg-info">Ações</th>
                 </tr>
             </thead>
             <tbody>
