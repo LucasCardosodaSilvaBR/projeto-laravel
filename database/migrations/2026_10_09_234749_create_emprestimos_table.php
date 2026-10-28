@@ -16,6 +16,8 @@ return new class extends Migration
         $table->foreignId('livro_id')->constrained('livros')->onDelete('cascade');
         $table->string('nome_leitor');
         $table->date('data_emprestimo');
+        $table->foreignId('leitor_id')->constrained('leitores')->onDelete('cascade');
+        $table->date('data_devolucao_prevista');
         $table->date('data_devolucao')->nullable();
         $table->timestamps();
     });
