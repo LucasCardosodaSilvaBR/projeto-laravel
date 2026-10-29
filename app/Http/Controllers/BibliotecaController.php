@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Livro;
 use App\Models\Autor;
 use App\Models\Emprestimo;
+use App\Models\Leitor;
 use Illuminate\Http\Request;
 
 class BibliotecaController extends Controller
@@ -14,7 +15,8 @@ class BibliotecaController extends Controller
     {
         $livros = Livro::with('autor')->get();
         $autores = Autor::all();
-        return view('biblioteca.index', compact('livros', 'autores'));
+        $leitores = Leitor::all();
+        return view('biblioteca.index', compact('livros', 'autores', 'leitores'));
     }
 
     // Salvar novo livro
@@ -41,7 +43,7 @@ class BibliotecaController extends Controller
     // Pegar livro emprestado
     public function emprestar(Request $request, $id)
     {
-        $request->validate(['nome_leitor' => 'required|string|max:255']);
+        $request->validate(['leitor_id' => 'required|exists:leitores,id']);
         
         $livro = Livro::findOrFail($id);
         
@@ -51,7 +53,7 @@ class BibliotecaController extends Controller
 
         Emprestimo::create([
             'livro_id' => $livro->id,
-            'nome_leitor' => $request->nome_leitor,
+            'nome_leitor' => $request->leitor_id,
             'data_emprestimo' => now(),
         ]);
 

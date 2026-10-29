@@ -82,6 +82,7 @@
                     <th class="bg-info">Ano</th>
                     <th class="bg-info">Status</th>
                     <th class="bg-info">Ações</th>
+                    
                 </tr>
             </thead>
             <tbody>
@@ -99,7 +100,12 @@
                         @if($livro->disponivel)
                             <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST" class="d-flex gap-2">
                                 @csrf
-                                <input type="text" name="nome_leitor" class="form-control form-control-sm" placeholder="Nome do leitor" required>
+                                <select name="leitor_id" class="form-control form-control-sm" required>
+                                    <option value="">Selecione o Leitor</option>
+                                    @foreach($leitores as $leitor)
+                                        <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
+                                    @endforeach
+                                </select>
                                 <button type="submit" class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
                             </form>
                         @else
