@@ -53,7 +53,7 @@ class BibliotecaController extends Controller
 
         Emprestimo::create([
             'livro_id' => $livro->id,
-            'nome_leitor' => $request->leitor_id,
+            'leitor_id' => $request->leitor_id,
             'data_emprestimo' => now(),
         ]);
 

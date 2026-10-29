@@ -25,7 +25,7 @@ class LeitorController extends Controller
 
         Leitor::create($request->all());
 
-        return redirect()->route('leitores.index')->with('success', 'Leitor criado com sucesso.');
+        return redirect()->back()->with('success', 'Leitor criado com sucesso.');
 
     }
 }

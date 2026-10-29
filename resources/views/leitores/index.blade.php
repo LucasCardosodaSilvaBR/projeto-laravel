@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
-<body class="bg-danger p-4">
+<body class="bg-secondary p-4">
     <div class="container bg-white p-4 rounded shadow-sm">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <h1 class="mb-0">👥 Painel de Leitores</h1>
@@ -15,7 +15,7 @@
                 <span class="text-muted">Olá, {{ auth()->user()->name }}</span>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
                 </form>
             </div>
         </div>
