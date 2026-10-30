@@ -1,14 +1,48 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leitores</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
+
 <body class="bg-secondary p-4">
+
     <div class="container bg-white p-4 rounded shadow-sm">
+
+        <!-- Botão para acionar a Navbar vertical -->
+        <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
+            aria-controls="offcanvasExample">
+            <strong>Menu</strong>
+        </button>
+
+        <!-- Estrutura e conteúdos da Navbar vertical -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
+            aria-labelledby="offcanvasExampleLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div>
+                    Aqui você escolherá as diferentes opções para navegar por diferentes páginas da gestão
+                    de Biblioteca.
+                </div>
+                <div class="dropdown mt-3">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        Opções
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
+                        <li><a class="dropdown-item" href="leitores">Leitores</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <h1 class="mb-0">👥 Painel de Leitores</h1>
             <div class="d-flex align-items-center gap-3">
@@ -50,7 +84,7 @@
                         <div class="mb-3">
                             <input type="date" name="data_nascimento" class="form-control" placeholder="Data" required>
                         </div>
-                        
+
 
                         <button type="submit" class="btn btn-primary w-100">Adicionar</button>
                     </form>
@@ -81,7 +115,8 @@
                                         <td>{{ $leitor->telefone }}</td>
                                         <td>{{ $leitor->email }}</td>
                                         <td>{{ $leitor->cpf }}</td>
-                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}</td>
+                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -91,6 +126,9 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
+
 </html>

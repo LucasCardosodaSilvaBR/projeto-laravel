@@ -1,16 +1,51 @@
 <!-- resources/views/biblioteca/index.blade.php -->
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão de Biblioteca</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
+
 <body class="bg-secondary p-4">
+
     <div class="container bg-white p-4 rounded shadow-sm">
+
+        <!-- Botão para acionar a Navbar vertical -->
+        <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
+            aria-controls="offcanvasExample">
+           <strong>Menu</strong>
+        </button>
+        <!-- Estrutura e conteúdos da Navbar vertical -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
+            aria-labelledby="offcanvasExampleLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div>
+                    Aqui você escolherá as diferentes opções para navegar por diferentes páginas da gestão
+                    de Biblioteca.
+                </div>
+                <div class="dropdown mt-3">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        Opções
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
+                        <li><a class="dropdown-item" href="leitores">Leitores</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
             <h1 class="mb-0">📚 Painel da Biblioteca</h1>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-muted">Olá, {{ auth()->user()->name }}</span>
@@ -51,7 +86,8 @@
                     <form action="{{ route('livro.salvar') }}" method="POST" class="row g-2">
                         @csrf
                         <div class="col-md-5">
-                            <input type="text" name="titulo" class="form-control" placeholder="Título do Livro" required>
+                            <input type="text" name="titulo" class="form-control" placeholder="Título do Livro"
+                                required>
                         </div>
                         <div class="col-md-4">
                             <select name="autor_id" class="form-select" required>
@@ -62,7 +98,8 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <input type="number" min="0" name="ano_publicacao" class="form-control" placeholder="Ano" required>
+                            <input type="number" min="0" name="ano_publicacao" class="form-control" placeholder="Ano"
+                                required>
                         </div>
                         <div class="col-12 mt-2">
                             <button type="submit" class="btn btn-success w-100">Cadastrar Livro</button>
@@ -82,48 +119,51 @@
                     <th class="bg-info">Ano</th>
                     <th class="bg-info">Status</th>
                     <th class="bg-info">Ações</th>
-                    
+
                 </tr>
             </thead>
             <tbody>
                 @forelse($livros as $livro)
-                <tr>
-                    <td><strong>{{ $livro->titulo }}</strong></td>
-                    <td>{{ $livro->autor->nome }}</td>
-                    <td>{{ $livro->ano_publicacao }}</td>
-                    <td>
-                        <span class="badge {{ $livro->disponivel ? 'bg-success' : 'bg-warning text-dark' }}">
-                            {{ $livro->disponivel ? 'Disponível' : 'Emprestado' }}
-                        </span>
-                    </td>
-                    <td>
-                        @if($livro->disponivel)
-                            <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST" class="d-flex gap-2">
-                                @csrf
-                                <select name="leitor_id" class="form-select form-select-sm" required>
-                                    <option value="">Selecione o Leitor</option>
-                                    @foreach($leitores as $leitor)
-                                        <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
-                            </form>
-                        @else
-                            <form action="{{ route('livro.devolver', $livro->id) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-outline-success">Marcar como Devolvido</button>
-                            </form>
-                        @endif
-                    </td>
-                </tr>
+                    <tr>
+                        <td><strong>{{ $livro->titulo }}</strong></td>
+                        <td>{{ $livro->autor->nome }}</td>
+                        <td>{{ $livro->ano_publicacao }}</td>
+                        <td>
+                            <span class="badge {{ $livro->disponivel ? 'bg-success' : 'bg-warning text-dark' }}">
+                                {{ $livro->disponivel ? 'Disponível' : 'Emprestado' }}
+                            </span>
+                        </td>
+                        <td>
+                            @if($livro->disponivel)
+                                <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST" class="d-flex gap-2">
+                                    @csrf
+                                    <select name="leitor_id" class="form-select form-select-sm" required>
+                                        <option value="">Selecione o Leitor</option>
+                                        @foreach($leitores as $leitor)
+                                            <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
+                                </form>
+                            @else
+                                <form action="{{ route('livro.devolver', $livro->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Marcar como Devolvido</button>
+                                </form>
+                            @endif
+                        </td>
+                    </tr>
                 @empty
-                <tr>
-                    <td colspan="5" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
-                </tr>
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
+
 </html>
