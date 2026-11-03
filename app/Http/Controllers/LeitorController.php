@@ -28,4 +28,11 @@ class LeitorController extends Controller
         return redirect()->back()->with('success', 'Leitor criado com sucesso.');
 
     }
+
+    public function historico($id)
+    {
+        $leitor = Leitor::with('emprestimos.livro')->findOrFail($id);
+        
+        return view('leitores.historico', compact('leitor'));
+    }
 }

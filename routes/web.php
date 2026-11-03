@@ -21,4 +21,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/livro/{id}/devolver', [BibliotecaController::class, 'devolver'])->name('livro.devolver');
     Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
     Route::post('/leitores', [LeitorController::class, 'store'])->name('leitores.store');
+    Route::get('/leitores/{id}/historico', [LeitorController::class, 'historico'])->name('leitores.historico');
 });

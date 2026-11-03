@@ -106,6 +106,7 @@
                                     <th>E-Mail</th>
                                     <th>CPF</th>
                                     <th>Data de Nascimento</th>
+                                    <th>Histórico</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -116,6 +117,9 @@
                                         <td>{{ $leitor->email }}</td>
                                         <td>{{ $leitor->cpf }}</td>
                                         <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
+                                        </td>
+                                        <td>
+                                            <a href="{{ route('leitores.historico', $leitor->id) }}" class="btn btn-info btn-sm">Ver Histórico</a>
                                         </td>
                                     </tr>
                                 @endforeach
