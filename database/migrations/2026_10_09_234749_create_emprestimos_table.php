@@ -14,7 +14,7 @@ return new class extends Migration
     Schema::create('emprestimos', function (Blueprint $table) {
         $table->id();
         $table->foreignId('livro_id')->constrained('livros')->onDelete('cascade');
-        $table->string('nome_leitor');
+        $table->foreignId('leitor_id')->constrained('leitores')->onDelete('cascade');
         $table->date('data_emprestimo');
         $table->foreignId('leitor_id')->constrained('leitores')->onDelete('cascade');
         $table->date('data_devolucao_prevista');

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BibliotecaController;
+use App\Http\Controllers\LeitorController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -18,4 +19,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/livro', [BibliotecaController::class, 'salvarLivro'])->name('livro.salvar');
     Route::post('/livro/{id}/emprestar', [BibliotecaController::class, 'emprestar'])->name('livro.emprestar');
     Route::post('/livro/{id}/devolver', [BibliotecaController::class, 'devolver'])->name('livro.devolver');
+    Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
+    Route::post('/leitores', [LeitorController::class, 'store'])->name('leitores.store');
 });

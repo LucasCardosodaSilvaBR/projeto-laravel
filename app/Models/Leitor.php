@@ -6,5 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Leitor extends Model
 {
+    protected $table = 'leitores';
+
+    protected $fillable = ['nome','telefone','email','cpf','data_nascimento',];
+
+    public function emprestimos()
+    {
+        return $this->hasMany(Emprestimo::class);
+    }
     
 }
