@@ -6,6 +6,7 @@ use App\Models\Livro;
 use App\Models\Autor;
 use App\Models\Emprestimo;
 use App\Models\Leitor;
+use App\Models\Categoria;
 use Illuminate\Http\Request;
 
 class BibliotecaController extends Controller
@@ -16,7 +17,8 @@ class BibliotecaController extends Controller
         $livros = Livro::with('autor')->get();
         $autores = Autor::all();
         $leitores = Leitor::all();
-        return view('biblioteca.index', compact('livros', 'autores', 'leitores'));
+        $categorias = Categoria::all();
+        return view('biblioteca.index', compact('livros', 'autores', 'leitores', 'categorias'));
     }
 
     // Salvar novo livro
@@ -25,6 +27,7 @@ class BibliotecaController extends Controller
         $request->validate([
             'titulo' => 'required|string|max:255',
             'autor_id' => 'required|exists:autores,id',
+            'categoria_id' => 'required|exists:categorias,id',
             'ano_publicacao' => 'required|integer',
         ]);
 

@@ -18,7 +18,7 @@
         <!-- Botão para acionar a Navbar vertical -->
         <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
             aria-controls="offcanvasExample">
-           <strong>Menu</strong>
+            <strong>Menu</strong>
         </button>
         <!-- Estrutura e conteúdos da Navbar vertical -->
         <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
@@ -39,6 +39,7 @@
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
                         <li><a class="dropdown-item" href="leitores">Leitores</a></li>
+                        <li><a class="dropdown-item" href="categorias">Categorias</a></li>
                     </ul>
                 </div>
             </div>
@@ -85,11 +86,11 @@
                     <h5>Cadastrar Novo Livro</h5>
                     <form action="{{ route('livro.salvar') }}" method="POST" class="row g-2">
                         @csrf
-                        <div class="col-md-5">
+                        <div class="col-md-6">
                             <input type="text" name="titulo" class="form-control" placeholder="Título do Livro"
                                 required>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <select name="autor_id" class="form-select" required>
                                 <option value="">Selecione o Autor</option>
                                 @foreach($autores as $autor)
@@ -97,11 +98,19 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-6">
                             <input type="number" min="0" name="ano_publicacao" class="form-control" placeholder="Ano"
                                 required>
                         </div>
-                        <div class="col-12 mt-2">
+                        <div class="col-md-6">
+                            <select name="categoria_id" class="form-select" required>
+                                <option value="">Selecione a Categoria</option>
+                                @foreach($categorias as $categoria)
+                                    <option value="{{ $categoria->id }}">{{ $categoria->nome }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-12 mt-3">
                             <button type="submit" class="btn btn-success w-100">Cadastrar Livro</button>
                         </div>
                     </form>
@@ -116,6 +125,7 @@
                 <tr>
                     <th class="bg-info">Título</th>
                     <th class="bg-info">Autor</th>
+                    <th class="bg-info">Categoria</th>
                     <th class="bg-info">Ano</th>
                     <th class="bg-info">Status</th>
                     <th class="bg-info">Ações</th>
@@ -127,6 +137,7 @@
                     <tr>
                         <td><strong>{{ $livro->titulo }}</strong></td>
                         <td>{{ $livro->autor->nome }}</td>
+                        <td>{{ $livro->categoria->nome ?? 'Sem Categoria' }}</td>
                         <td>{{ $livro->ano_publicacao }}</td>
                         <td>
                             <span class="badge {{ $livro->disponivel ? 'bg-success' : 'bg-warning text-dark' }}">
@@ -155,7 +166,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
+                        <td colspan="6" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
                     </tr>
                 @endforelse
             </tbody>

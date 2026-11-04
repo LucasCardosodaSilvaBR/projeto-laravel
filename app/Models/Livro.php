@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Livro extends Model
 {
-    protected $fillable = ['autor_id', 'titulo', 'ano_publicacao', 'disponivel'];
+    protected $fillable = ['autor_id', 'categoria_id', 'titulo', 'ano_publicacao', 'disponivel'];
 
     public function autor()
     {
@@ -16,5 +16,10 @@ class Livro extends Model
     public function emprestimos()
     {
         return $this->hasMany(Emprestimo::class);
+    }
+
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class);
     }
 }

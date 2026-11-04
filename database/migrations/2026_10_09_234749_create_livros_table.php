@@ -14,6 +14,7 @@ return new class extends Migration
     Schema::create('livros', function (Blueprint $table) {
         $table->id();
         $table->foreignId('autor_id')->constrained('autores')->onDelete('cascade');
+        $table->foreignId('categoria_id')->constrained('categorias')->onDelete('set null');
         $table->string('titulo');
         $table->integer('ano_publicacao');
         $table->boolean('disponivel')->default(true);

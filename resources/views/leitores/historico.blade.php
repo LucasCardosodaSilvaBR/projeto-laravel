@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,8 +29,8 @@
             @forelse ($leitor->emprestimos as $emprestimo)
                 <tr>
                     <td>{{ $emprestimo->livro->titulo }}</td>
-                    <td>{{ $emprestimo->data_emprestimo ? \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y') : 'N/A' }}</td>
-                    <td>{{ $emprestimo->data_devolucao ? \Carbon\Carbon::parse($emprestimo->data_devolucao)->format('d/m/Y') : 'N/A' }}</td>
+                    <td>{{ $emprestimo->data_emprestimo ? \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y || H:i') : 'N/A' }}</td>
+                    <td>{{ $emprestimo->data_devolucao ? \Carbon\Carbon::parse($emprestimo->data_devolucao)->format('d/m/Y || H:i') : 'N/A' }}</td>
                     <td>
                         @if ($emprestimo->data_devolucao)
                             Devolvido
@@ -46,11 +46,11 @@
             @endforelse
         </tbody>
 
-        <!-- \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y') é uma expressão que utiliza a 
+        <!-- \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y || H:i') é uma expressão que utiliza a 
          biblioteca Carbon do PHP para manipulação de datas.
         Aqui está o que cada parte faz:
         - \Carbon\Carbon::parse(): Converte a string da data em um objeto Carbon.
-        - ->format('d/m/Y'): Formata a data no formato dia/mês/ano.
+        - ->format('d/m/Y || H:i'): Formata a data no formato dia/mês/ano || hora:minuto.
         -->
     </table>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

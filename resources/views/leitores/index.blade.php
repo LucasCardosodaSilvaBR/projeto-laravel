@@ -39,6 +39,7 @@
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
                         <li><a class="dropdown-item" href="leitores">Leitores</a></li>
+                        <li><a class="dropdown-item" href="categorias">Categorias</a></li>
                     </ul>
                 </div>
             </div>
@@ -119,7 +120,7 @@
                                         <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
                                         </td>
                                         <td>
-                                            <a href="{{ route('leitores.historico', $leitor->id) }}" class="btn btn-info btn-sm">Ver Histórico</a>
+                                            <a href="{{ route('leitores.historico', $leitor->id) }}" class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
                                         </td>
                                     </tr>
                                 @endforeach
