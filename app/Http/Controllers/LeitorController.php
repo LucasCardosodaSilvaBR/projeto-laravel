@@ -25,11 +25,11 @@ class LeitorController extends Controller
 
         Leitor::create($request->all());
 
-        return redirect()->back()->with('success', 'Leitor criado com sucesso.');
+        return redirect()->back()->with('success', 'Leitor cadastrado com sucesso.');
 
     }
 
-    public function historico($id)
+    public function historico(int $id)
     {
         $leitor = Leitor::with('emprestimos.livro')->findOrFail($id);
         

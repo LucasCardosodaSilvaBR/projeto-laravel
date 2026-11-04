@@ -26,11 +26,11 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($leitor->emprestimos as $emprestimo)
+            @forelse ($leitor->emprestimos as $emprestimo)
                 <tr>
                     <td>{{ $emprestimo->livro->titulo }}</td>
-                    <td>{{ $emprestimo->data_emprestimo }}</td>
-                    <td>{{ $emprestimo->data_devolucao }}</td>
+                    <td>{{ $emprestimo->data_emprestimo ? \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y') : 'N/A' }}</td>
+                    <td>{{ $emprestimo->data_devolucao ? \Carbon\Carbon::parse($emprestimo->data_devolucao)->format('d/m/Y') : 'N/A' }}</td>
                     <td>
                         @if ($emprestimo->data_devolucao)
                             Devolvido
@@ -39,8 +39,19 @@
                         @endif
                     </td>
                 </tr>
-            @endforeach
+                @empty
+                <tr>
+                    <td colspan="4" class="text-center">Nenhum empréstimo encontrado para este leitor.</td>
+                </tr>
+            @endforelse
         </tbody>
+
+        <!-- \Carbon\Carbon::parse($emprestimo->data_emprestimo)->format('d/m/Y') é uma expressão que utiliza a 
+         biblioteca Carbon do PHP para manipulação de datas.
+        Aqui está o que cada parte faz:
+        - \Carbon\Carbon::parse(): Converte a string da data em um objeto Carbon.
+        - ->format('d/m/Y'): Formata a data no formato dia/mês/ano.
+        -->
     </table>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
