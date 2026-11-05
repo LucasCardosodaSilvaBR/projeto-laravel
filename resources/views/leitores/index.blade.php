@@ -25,21 +25,20 @@
             aria-labelledby="offcanvasExampleLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body">
                 <div>
                     Aqui você escolherá as diferentes opções para navegar por diferentes páginas da gestão
                     de Biblioteca.
                 </div>
-                <div class="dropdown mt-3">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        Opções
-                    </button>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
-                        <li><a class="dropdown-item" href="leitores">Leitores</a></li>
-                        <li><a class="dropdown-item" href="categorias">Categorias</a></li>
+                <div class="dropdown mt-4">
+                    <ul class="list-unstyled">
+                        <div class="d-flex flex-column gap-2">
+                        <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
+                        <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
+                        <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
+                        </div>
                     </ul>
                 </div>
             </div>
