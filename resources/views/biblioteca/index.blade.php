@@ -9,11 +9,20 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
+    <style>
+        .bg-custom {
+            background-image: url("{{ asset('images/background-biblioteca.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+    </style>
 </head>
 
-<body class="bg-secondary p-4">
+<body class="bg-custom">
 
-    <div class="container bg-white p-4 rounded shadow-sm">
+    <div class="container bg-white p-4 rounded shadow-sm mt-5">
 
         <!-- Botão para acionar a Navbar vertical -->
         <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
@@ -48,7 +57,7 @@
 
             <h1 class="mb-0">📚 Painel da Biblioteca</h1>
             <div class="d-flex align-items-center gap-3">
-                <span class="text-muted">Olá, {{ auth()->user()->name }}</span>
+                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário" class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>

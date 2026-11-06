@@ -15,9 +15,9 @@
  levando o usuário de volta à página que estava visitando antes de acessar a página atual. -->    
 
 <button class="btn btn-primary" onclick="window.history.back()">Voltar</button>
-    <h1 class="mt-4">Histórico do Leitor: {{ $leitor->nome }}</h1>
+    <h1 class="mt-4 text-black">Histórico do Leitor: {{ $leitor->nome }}</h1>
     <table class="table table-striped table-bordered mt-4">
-        <thead>
+        <thead class="table-dark">
             <tr>
                 <th>Livro</th>
                 <th>Data de Empréstimo</th>

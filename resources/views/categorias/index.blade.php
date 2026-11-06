@@ -10,7 +10,7 @@
 
     <div class="container py-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Gestão de Categorias</h2>
+            <h2 class="text-black">Gestão de Categorias</h2>
             <a href="{{ route('biblioteca.index') }}" class="btn btn-primary">Voltar ao Início</a>
         </div>
 
