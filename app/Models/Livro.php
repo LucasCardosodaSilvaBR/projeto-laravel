@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Livro extends Model
 {
-    protected $fillable = ['autor_id', 'categoria_id', 'titulo', 'ano_publicacao', 'disponivel'];
+    protected $fillable = ['autor_id', 'categoria_id', 'titulo', 'ano_publicacao', 'quantidade_total', 'quantidade_disponivel'];
 
     public function autor()
     {

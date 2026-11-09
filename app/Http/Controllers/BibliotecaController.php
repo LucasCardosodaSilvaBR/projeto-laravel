@@ -29,9 +29,17 @@ class BibliotecaController extends Controller
             'autor_id' => 'required|exists:autores,id',
             'categoria_id' => 'required|exists:categorias,id',
             'ano_publicacao' => 'required|integer',
+            'quantidade' => 'required|integer|min:1',
         ]);
 
-        Livro::create($request->all());
+       Livro::create([
+            'titulo' => $request->titulo,
+            'autor_id' => $request->autor_id,
+            'categoria_id' => $request->categoria_id,
+            'ano_publicacao' => $request->ano_publicacao,
+            'quantidade_total' => $request->quantidade,
+            'quantidade_disponivel' => $request->quantidade,
+        ]);
         return redirect()->back()->with('sucesso', 'Livro cadastrado com sucesso!');
     }
 
@@ -50,8 +58,8 @@ class BibliotecaController extends Controller
         
         $livro = Livro::findOrFail($id);
         
-        if (!$livro->disponivel) {
-            return redirect()->back()->with('erro', 'Este livro já está emprestado.');
+       if ($livro->quantidade_disponivel <= 0) {
+            return redirect()->back()->with('erro', 'Não há cópias disponíveis para empréstimo deste livro.');
         }
 
         Emprestimo::create([
@@ -60,22 +68,28 @@ class BibliotecaController extends Controller
             'data_emprestimo' => now(),
         ]);
 
-        $livro->update(['disponivel' => false]);
+        $livro->decrement('quantidade_disponivel');
 
         return redirect()->back()->with('sucesso', 'Livro emprestado com sucesso!');
     }
 
     // Devolver livro
-    public function devolver($id)
+    public function devolver(Request $request, $id)
     {
-        $livro = Livro::findOrFail($id);
+    $request->validate(['leitor_id' => 'required|exists:leitores,id']);    
+    
+    $livro = Livro::findOrFail($id);
         
-        $emprestimo = Emprestimo::where('livro_id', $id)->whereNull('data_devolucao')->first();
-        if ($emprestimo) {
-            $emprestimo->update(['data_devolucao' => now()]);
+        $emprestimo = Emprestimo::where('livro_id', $id)
+        ->where('leitor_id', $request->leitor_id)
+        ->whereNull('data_devolucao')->first();
+        if (!$emprestimo) {
+            return redirect()->back()->with('erro', 'Este livro não está emprestado para este leitor.');
         }
 
-        $livro->update(['disponivel' => true]);
+        $emprestimo->update(['data_devolucao' => now()]);
+
+        $livro->increment('quantidade_disponivel');
 
         return redirect()->back()->with('sucesso', 'Livro devolvido com sucesso!');
     }

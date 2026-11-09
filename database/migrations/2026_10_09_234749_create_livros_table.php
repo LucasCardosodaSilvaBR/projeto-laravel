@@ -17,7 +17,8 @@ return new class extends Migration
         $table->foreignId('categoria_id')->constrained('categorias')->onDelete('set null');
         $table->string('titulo');
         $table->integer('ano_publicacao');
-        $table->boolean('disponivel')->default(true);
+        $table->integer('quantidade_total')->default(1);
+        $table->integer('quantidade_disponivel')->default(1);
         $table->timestamps();
     });
 }

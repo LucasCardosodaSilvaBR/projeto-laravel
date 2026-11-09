@@ -14,7 +14,7 @@
             background-image: url("{{ asset('images/background-biblioteca.jpg') }}");
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
+            background-repeat: repeat;
             height: 100vh;
         }
     </style>
@@ -23,18 +23,29 @@
 <body class="bg-custom">
 
     <div class="container bg-white p-4 rounded shadow-sm mt-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <!-- Botão para acionar a Navbar vertical -->
+            <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                <strong>Menu</strong>
+            </button>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário"
+                        class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                </form>
+            </div>
+        </div>
 
-        <!-- Botão para acionar a Navbar vertical -->
-        <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
-            aria-controls="offcanvasExample">
-            <strong>Menu</strong>
-        </button>
         <!-- Estrutura e conteúdos da Navbar vertical -->
         <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
             aria-labelledby="offcanvasExampleLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
-                <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
             </div>
             <div class="offcanvas-body">
                 <div>
@@ -44,26 +55,19 @@
                 <div class="dropdown mt-4">
                     <ul class="list-unstyled">
                         <div class="d-flex flex-column gap-2">
-                        <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
-                        <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
-                        <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
+                            <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão
+                                    principal</a></li>
+                            <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
+                            <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
                         </div>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
-            <h1 class="mb-0">📚 Painel da Biblioteca</h1>
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário" class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
-                </form>
-            </div>
-        </div>
+
+        <h1 class="mb-4">📚 Painel da Biblioteca</h1>
 
         <!-- Mensagens de Feedback -->
         @if(session('sucesso'))
@@ -118,6 +122,10 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="col-md-6">
+                            <input type="number" min="1" name="quantidade" class="form-control"
+                                placeholder="Quantidade de Cópias" required>
+                        </div>
                         <div class="col-12 mt-3">
                             <button type="submit" class="btn btn-success w-100">Cadastrar Livro</button>
                         </div>
@@ -135,6 +143,7 @@
                     <th class="bg-info">Autor</th>
                     <th class="bg-info">Categoria</th>
                     <th class="bg-info">Ano</th>
+                    <th class="bg-info">Quantidade Disponível</th>
                     <th class="bg-info">Status</th>
                     <th class="bg-info">Ações</th>
 
@@ -147,13 +156,14 @@
                         <td>{{ $livro->autor->nome }}</td>
                         <td>{{ $livro->categoria->nome ?? 'Sem Categoria' }}</td>
                         <td>{{ $livro->ano_publicacao }}</td>
+                        <td>{{ $livro->quantidade_disponivel }} de {{ $livro->quantidade_total }}</td>
                         <td>
-                            <span class="badge {{ $livro->disponivel ? 'bg-success' : 'bg-warning text-dark' }}">
-                                {{ $livro->disponivel ? 'Disponível' : 'Emprestado' }}
+                            <span class="badge {{ $livro->quantidade_disponivel > 0 ? 'bg-success' : 'bg-danger' }}">
+                                {{ $livro->quantidade_disponivel > 0 ? 'Disponível' : 'Esgotado' }}
                             </span>
                         </td>
                         <td>
-                            @if($livro->disponivel)
+                            @if($livro->quantidade_disponivel > 0)
                                 <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST" class="d-flex gap-2">
                                     @csrf
                                     <select name="leitor_id" class="form-select form-select-sm" required>
@@ -165,16 +175,28 @@
                                     <button type="submit" class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
                                 </form>
                             @else
-                                <form action="{{ route('livro.devolver', $livro->id) }}" method="POST">
+                                <span class="text-muted">Sem cópias disponíveis.</span>
+                            @endif
+                            @if($livro->quantidade_disponivel < $livro->quantidade_total)
+                                <form action="{{ route('livro.devolver', $livro->id) }}" method="POST"
+                                    class="d-flex gap-2 mt-2">
                                     @csrf
-                                    <button type="submit" class="btn btn-sm btn-outline-success">Marcar como Devolvido</button>
+                                    <select name="leitor_id" class="form-select form-select-sm" required>
+                                        <option value="">Selecione o Leitor a devolver</option>
+                                        @foreach($leitores as $leitor)
+                                            <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-success text-nowrap">Devolver</button>
                                 </form>
+                                @else
+                                <span class="text-muted">Todos as cópias deste livro estão disponíveis.</span>
                             @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
+                        <td colspan="7" class="text-center text-muted">Nenhum livro cadastrado no sistema.</td>
                     </tr>
                 @endforelse
             </tbody>

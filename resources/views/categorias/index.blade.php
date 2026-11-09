@@ -12,7 +12,7 @@
             background-image: url("{{ asset('images/background-biblioteca.jpg') }}");
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
+            background-repeat: repeat;
             height: 100vh;
         }
     </style>
@@ -20,11 +20,11 @@
 
 <body class="bg-custom">
     <!-- Estrutura e conteúdos da Navbar vertical -->
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
-        aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
-            <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
             <div>
@@ -34,7 +34,8 @@
             <div class="dropdown mt-4">
                 <ul class="list-unstyled">
                     <div class="d-flex flex-column gap-2">
-                        <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
+                        <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão principal</a>
+                        </li>
                         <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
                         <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
                     </div>
@@ -43,31 +44,45 @@
         </div>
     </div>
 
-    <div class="container py-5">
-        <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
-            <h2 class="text-black">Gestão de Categorias</h2>
-            <button class="btn btn-dark" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
-                aria-controls="offcanvasExample">
+    <div class="container p-4 bg-white rounded shadow-sm mt-5">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <!-- Botão para acionar a Navbar vertical -->
+            <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
                 <strong>Menu</strong>
             </button>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário"
+                        class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                </form>
+            </div>
         </div>
 
+        <h1 class="mb-4">📋 Painel de Categorias</h1>
+
+
+
         @if(session('sucesso'))
-        <div class="alert alert-success">{{ session('sucesso') }}</div>
+            <div class="alert alert-success">{{ session('sucesso') }}</div>
         @endif
 
         <div class="row">
             <!-- Formulário de Cadastro -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-0 p-4">
+                <div class="card shadow-sm border-3 p-4">
                     <h4 class="mb-3">Nova Categoria</h4>
                     <form action="{{ route('categorias.store') }}" method="POST">
                         @csrf
                         <div class="mb-3">
                             <label for="nome" class="form-label">Nome da Categoria</label>
-                            <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror" value="{{ old('nome') }}" required>
+                            <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
+                                value="{{ old('nome') }}" required>
                             @error('nome')
-                            <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Salvar Categoria</button>
@@ -77,7 +92,7 @@
 
             <!-- Tabela de Listagem -->
             <div class="col-md-8">
-                <div class="card shadow-sm border-0 p-4">
+                <div class="card shadow-sm border-3 p-4">
                     <h4 class="mb-3">Categorias Cadastradas</h4>
                     <table class="table table-striped align-middle">
                         <thead>
@@ -88,14 +103,14 @@
                         </thead>
                         <tbody>
                             @forelse($categorias as $categoria)
-                            <tr>
-                                <td>{{ $categoria->nome }}</td>
-                                <td>{{ $categoria->created_at->format('d/m/Y || H:i') ?? 'N/A' }}</td>
-                            </tr>
+                                <tr>
+                                    <td>{{ $categoria->nome }}</td>
+                                    <td>{{ $categoria->created_at->format('d/m/Y || H:i') ?? 'N/A' }}</td>
+                                </tr>
                             @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada.</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada.</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -103,7 +118,7 @@
             </div>
         </div>
     </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

@@ -14,7 +14,7 @@
             background-image: url("{{ asset('images/background-biblioteca.jpg') }}");
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
+            background-repeat: repeat;
             height: 100vh;
         }
     </style>
@@ -25,17 +25,29 @@
     <div class="container bg-white p-4 rounded shadow-sm mt-5">
 
         <!-- Botão para acionar a Navbar vertical -->
-        <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
-            aria-controls="offcanvasExample">
-            <strong>Menu</strong>
-        </button>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <button class="btn btn-dark mb-3" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                <strong>Menu</strong>
+            </button>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário"
+                        class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                </form>
+            </div>
+
+        </div>
 
         <!-- Estrutura e conteúdos da Navbar vertical -->
         <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample"
             aria-labelledby="offcanvasExampleLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu de Opções</h5>
-                <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                <button type="button" class="btn btn-close btn-outline-danger" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
             </div>
             <div class="offcanvas-body">
                 <div>
@@ -45,24 +57,19 @@
                 <div class="dropdown mt-4">
                     <ul class="list-unstyled">
                         <div class="d-flex flex-column gap-2">
-                        <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão principal</a></li>
-                        <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
-                        <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
+                            <li><a class="btn btn-primary w-100" href="{{ route('biblioteca.index') }}">Sessão
+                                    principal</a></li>
+                            <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
+                            <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
                         </div>
                     </ul>
                 </div>
             </div>
         </div>
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-            <h1 class="mb-0">👥 Painel de Leitores</h1>
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário" class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
-                </form>
-            </div>
-        </div>
+
+        <h1 class="mb-4">👥 Painel de Leitores</h1>
+
+
 
         <!-- Mensagens de Feedback -->
         @if(session('success'))
@@ -129,7 +136,8 @@
                                         <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
                                         </td>
                                         <td>
-                                            <a href="{{ route('leitores.historico', $leitor->id) }}" class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
+                                            <a href="{{ route('leitores.historico', $leitor->id) }}"
+                                                class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
                                         </td>
                                     </tr>
                                 @endforeach
