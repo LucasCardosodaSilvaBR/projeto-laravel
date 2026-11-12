@@ -18,7 +18,14 @@ class BibliotecaController extends Controller
         $autores = Autor::all();
         $leitores = Leitor::all();
         $categorias = Categoria::all();
-        return view('biblioteca.index', compact('livros', 'autores', 'leitores', 'categorias'));
+
+        // Dashboard com Estatísticas
+        $totalLivros = Livro::sum('quantidade_total');
+        $totalDisponiveis = Livro::sum('quantidade_disponivel');
+        $totalEmprestados = Livro::sum('quantidade_total') - $totalDisponiveis;
+        $totalLeitores = Leitor::count();
+
+        return view('biblioteca.index', compact('livros', 'autores', 'leitores', 'categorias', 'totalLivros', 'totalDisponiveis', 'totalEmprestados', 'totalLeitores'));
     }
 
     // Salvar novo livro
