@@ -85,7 +85,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Salvar Categoria</button>
+                        <button type="submit" class="btn btn-success w-100">Salvar Categoria</button>
                     </form>
                 </div>
             </div>
@@ -97,8 +97,8 @@
                     <table class="table table-striped align-middle">
                         <thead>
                             <tr>
-                                <th>Nome</th>
-                                <th>Criado em</th>
+                                <th class="bg-secondary text-white">Nome</th>
+                                <th class="bg-secondary text-white">Criado em</th>
                             </tr>
                         </thead>
                         <tbody>

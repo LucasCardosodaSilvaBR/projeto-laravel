@@ -80,21 +80,21 @@
         <div class="row g-4 mb-5">
             <!-- Formulário de Autor -->
             <div class="col-md-4">
-                <div class="card p-3">
+                <div class="card p-3 border-3">
                     <h5>Cadastrar Autor</h5>
                     <form action="{{ route('autor.salvar') }}" method="POST">
                         @csrf
                         <div class="mb-3">
                             <input type="text" name="nome" class="form-control" placeholder="Nome do Autor" required>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Adicionar</button>
+                        <button type="submit" class="btn btn-success w-100">Adicionar</button>
                     </form>
                 </div>
             </div>
 
             <!-- Formulário de Livro -->
             <div class="col-md-8">
-                <div class="card p-3">
+                <div class="card p-3 border-3">
                     <h5>Cadastrar Novo Livro</h5>
                     <form action="{{ route('livro.salvar') }}" method="POST" class="row g-2">
                         @csrf
@@ -132,11 +132,12 @@
                     </form>
                 </div>
             </div>
+            
         </div>
 
         <!-- Lista de Livros -->
         <h3>Livros no Acervo</h3>
-        <table class="table table-striped table-hover align-middle">
+        <table class="table table-striped table-hover align-middle mt-4">
             <thead>
                 <tr>
                     <th class="bg-info">Título</th>
@@ -167,7 +168,7 @@
                                 <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST" class="d-flex gap-2">
                                     @csrf
                                     <select name="leitor_id" class="form-select form-select-sm" required>
-                                        <option value="">Selecione o Leitor</option>
+                                        <option value="">Selecione o Leitor a emprestar</option>
                                         @foreach($leitores as $leitor)
                                             <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
                                         @endforeach

@@ -82,7 +82,7 @@
         <div class="row g-4 mb-5">
             <!-- Formulário de Leitor -->
             <div class="col-md-4">
-                <div class="card p-3">
+                <div class="card p-3 border-3">
                     <h5>Cadastrar Leitor</h5>
                     <form action="{{ route('leitores.store') }}" method="POST">
                         @csrf
@@ -103,14 +103,14 @@
                         </div>
 
 
-                        <button type="submit" class="btn btn-primary w-100">Adicionar</button>
+                        <button type="submit" class="btn btn-success w-100">Adicionar</button>
                     </form>
                 </div>
             </div>
 
             <!-- Lista de Leitores -->
             <div class="col-md-8">
-                <div class="card p-3">
+                <div class="card p-3 border-3">
                     <h5>Lista de Leitores</h5>
                     @if($leitores->isEmpty())
                         <p>Nenhum leitor cadastrado.</p>
@@ -118,18 +118,20 @@
                         <table class="table table-striped table-hover mb-0">
                             <thead>
                                 <tr>
-                                    <th>Nome</th>
-                                    <th>Telefone</th>
-                                    <th>E-Mail</th>
-                                    <th>CPF</th>
-                                    <th>Data de Nascimento</th>
-                                    <th>Histórico</th>
+                                    <th class="bg-secondary text-white">Nome</th>
+                                    <th class="bg-secondary text-white">Idade</th>
+                                    <th class="bg-secondary text-white">Telefone</th>
+                                    <th class="bg-secondary text-white">E-Mail</th>
+                                    <th class="bg-secondary text-white">CPF</th>
+                                    <th class="bg-secondary text-white">Data de Nascimento</th>
+                                    <th class="bg-secondary text-white">Histórico</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($leitores as $leitor)
                                     <tr>
                                         <td>{{ $leitor->nome }}</td>
+                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}</td>
                                         <td>{{ $leitor->telefone }}</td>
                                         <td>{{ $leitor->email }}</td>
                                         <td>{{ $leitor->cpf }}</td>
