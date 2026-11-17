@@ -100,5 +100,23 @@ class BibliotecaController extends Controller
 
         return redirect()->back()->with('sucesso', 'Livro devolvido com sucesso!');
     }
+
+    public function adicionarCopias(Request $request, $id)
+{
+    $request->validate([
+        'quantidade' => 'required|integer|min:1',
+    ], [
+        'quantidade.required' => 'Informe a quantidade de cópias a adicionar.',
+        'quantidade.min' => 'A quantidade deve ser de pelo menos 1.',
+    ]);
+
+    $livro = Livro::findOrFail($id);
+
+    // Incrementa tanto o total quanto o disponível no stock
+    $livro->increment('quantidade_total', $request->quantidade);
+    $livro->increment('quantidade_disponivel', $request->quantidade);
+
+    return redirect()->back()->with('sucesso', "Adicionadas {$request->quantidade} novas cópias ao livro '{$livro->titulo}' com sucesso!");
+}
 }
 

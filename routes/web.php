@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [BibliotecaController::class, 'index'])->name('biblioteca.index');
     Route::post('/autor', [BibliotecaController::class, 'salvarAutor'])->name('autor.salvar');
     Route::post('/livro', [BibliotecaController::class, 'salvarLivro'])->name('livro.salvar');
+    Route::post('/livro/{id}/adicionar-copias', [BibliotecaController::class, 'adicionarCopias'])->name('livro.adicionar-copias');
     Route::post('/livro/{id}/emprestar', [BibliotecaController::class, 'emprestar'])->name('livro.emprestar');
     Route::post('/livro/{id}/devolver', [BibliotecaController::class, 'devolver'])->name('livro.devolver');
     Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
