@@ -190,17 +190,19 @@
                             <td>{{ $livro->autor->nome }}</td>
                             <td>{{ $livro->categoria->nome ?? 'Sem Categoria' }}</td>
                             <td>{{ $livro->ano_publicacao }}</td>
-                            <td>{{ $livro->quantidade_disponivel }} de {{ $livro->quantidade_total }}</td>
+                            <td>{{ $livro->quantidade_disponivel }} de {{ $livro->quantidade_total }}
+                                 <form action="{{ route('livro.adicionar-copias', $livro->id) }}" method="POST" class="d-flex align-items-center gap-1 mt-2">
+                                    @csrf
+                                    <input type="number" name="quantidade" class="form-control form-control-sm text-center" value="1" min="1" style="width: 60px;" required title="Quantidade a adicionar">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap" title="Adicionar Cópias">+ Cópias</button>
+                                </form>
+                            </td>
                             <td>
                                 <span class="badge {{ $livro->quantidade_disponivel > 0 ? 'bg-success' : 'bg-danger' }}">
                                     {{ $livro->quantidade_disponivel > 0 ? 'Disponível' : 'Esgotado' }}
                                 </span>
 
-                                <form action="{{ route('livro.adicionar-copias', $livro->id) }}" method="POST" class="d-flex align-items-center gap-1 mt-2">
-                                    @csrf
-                                    <input type="number" name="quantidade" class="form-control form-control-sm text-center" value="1" min="1" style="width: 60px;" required title="Quantidade a adicionar">
-                                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap" title="Adicionar Cópias">+ Cópias</button>
-                                </form>
+                               
                             </td>
                             <td>
                                 @if($livro->quantidade_disponivel > 0)
