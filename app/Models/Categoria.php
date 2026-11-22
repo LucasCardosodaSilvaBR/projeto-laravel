@@ -11,4 +11,8 @@ class Categoria extends Model
     public function livros(){
         return $this->hasMany(Livro::class);
     }
+
+    public function emprestimos(){
+        return $this->hasManyThrough(Emprestimo::class, Livro::class);
+    }
 }

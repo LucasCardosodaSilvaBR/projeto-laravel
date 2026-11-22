@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BibliotecaController;
 use App\Http\Controllers\LeitorController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\EstatisticaController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -26,4 +28,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/leitores/{id}/historico', [LeitorController::class, 'historico'])->name('leitores.historico');
     Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
     Route::post('/categorias', [CategoriaController::class, 'store'])->name('categorias.store');
+    Route::get('/estatisticas', [EstatisticaController::class, 'index'])->name('estatisticas.index');
 });

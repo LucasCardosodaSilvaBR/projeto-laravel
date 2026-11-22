@@ -38,6 +38,8 @@
                         </li>
                         <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
                         <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
+                        <li><a class="btn btn-primary w-100" href="estatisticas">Estatísticas</a></li>
+
                     </div>
                 </ul>
             </div>

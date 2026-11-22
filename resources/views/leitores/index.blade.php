@@ -61,6 +61,8 @@
                                     principal</a></li>
                             <li><a class="btn btn-primary w-100" href="leitores">Leitores</a></li>
                             <li><a class="btn btn-primary w-100" href="categorias">Categorias</a></li>
+                            <li><a class="btn btn-primary w-100" href="estatisticas">Estatísticas</a></li>
+
                         </div>
                     </ul>
                 </div>
@@ -131,7 +133,8 @@
                                 @foreach($leitores as $leitor)
                                     <tr>
                                         <td>{{ $leitor->nome }}</td>
-                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}</td>
+                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}
+                                        </td>
                                         <td>{{ $leitor->telefone }}</td>
                                         <td>{{ $leitor->email }}</td>
                                         <td>{{ $leitor->cpf }}</td>
