@@ -17,7 +17,7 @@ class CategoriaController extends Controller
 
     public function store(Request $request){
         $request->validate([
-            'nome' => 'required|string|max:255|unique:categorias,nome',
+            'nome' => 'required|string|max:255|regex:/^[a-zA-Z]+$/|unique:categorias,nome',
         ], [
             'nome.required' => 'O campo nome é obrigatório.',
             'nome.string' => 'O campo nome deve ser uma string.',

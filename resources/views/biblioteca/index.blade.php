@@ -85,34 +85,34 @@
         <!-- Cartões de Estatísticas -->
         <div class="row g-4 mb-5">
             <div class="col-md-3">
-                <div class="card p-3 border-3">
-                    <h5>Total de Livros</h5>
-                    <p class="display-6">{{ $totalLivros }}</p>
+                <div class="card p-3 border-0 shadow">
+                    <h4 align='center'>Total de Livros</h5>
+                    <p class="display-6 fw-bold" align='center'>{{ $totalLivros }}</p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card p-3 border-3">
-                    <h5>Cópias Disponíveis</h5>
-                    <p class="display-6">{{ $totalDisponiveis }}</p>
+                <div class="card p-3 border-0 shadow">
+                    <h4 align='center'>Cópias Disponíveis</h5>
+                    <p class="display-6 fw-bold" align='center'">{{ $totalDisponiveis }}</p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card p-3 border-3">
-                    <h5>Empréstimos Ativos</h5>
-                    <p class="display-6">{{ $totalEmprestados }}</p>
+                <div class="card p-3 border-0 shadow">
+                    <h4 align='center'>Empréstimos Ativos</h5>
+                    <p class="display-6 fw-bold" align='center'">{{ $totalEmprestados }}</p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card p-3 border-3 me-4">
-                    <h5>Total de Leitores</h5>
-                    <p class="display-6">{{ $totalLeitores }}</p>
+                <div class="card p-3 border-0 shadow me-4">
+                    <h4 align='center'>Total de Leitores</h5>
+                    <p class="display-6 fw-bold" align='center'">{{ $totalLeitores }}</p>
                 </div>
             </div>
 
             <div class="row g-4 mb-5">
                 <!-- Formulário de Autor -->
                 <div class="col-md-4">
-                    <div class="card p-4 border-3">
+                    <div class="card p-4 border-0 shadow">
                         <h5>Cadastrar Autor</h5>
                         <form action="{{ route('autor.salvar') }}" method="POST">
                             @csrf
@@ -127,7 +127,7 @@
 
                 <!-- Formulário de Livro -->
                 <div class="col-md-8">
-                    <div class="card p-4 border-3">
+                    <div class="card p-4 border-0 shadow">
                         <h5>Cadastrar Novo Livro</h5>
                         <form action="{{ route('livro.salvar') }}" method="POST" class="row g-2">
                             @csrf

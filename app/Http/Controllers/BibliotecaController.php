@@ -53,8 +53,9 @@ class BibliotecaController extends Controller
     // Salvar novo autor de forma rápida
     public function salvarAutor(Request $request)
     {
-        $request->validate(['nome' => 'required|string|max:255']);
+        $request->validate(['nome' => 'required|string|max:255|regex:/^[\p{L}\s]+$/u']);
         Autor::create($request->all());
+       
         return redirect()->back()->with('sucesso', 'Autor cadastrado!');
     }
 
