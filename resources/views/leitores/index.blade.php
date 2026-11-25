@@ -75,10 +75,10 @@
 
         <!-- Mensagens de Feedback -->
         @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
+        <div class="alert alert-success">{{ session('success') }}</div>
         @endif
         @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
+        <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
 
         <div class="row g-4 mb-5">
@@ -101,8 +101,13 @@
                             <input type="text" name="cpf" class="form-control" placeholder="CPF" required>
                         </div>
                         <div class="mb-3">
-                            <input type="date" name="data_nascimento" class="form-control" placeholder="Data" required>
+                            <input type="date" name="data_nascimento" class="form-control @error('data_nascimento') is-invalid @enderror" 
+                            placeholder="Data" value="{{ old('data_nascimento') }}" required>
+                            @error('data_nascimento')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
+
 
 
                         <button type="submit" class="btn btn-success w-100">Adicionar</button>
@@ -115,39 +120,39 @@
                 <div class="card p-3 border-3">
                     <h5>Lista de Leitores</h5>
                     @if($leitores->isEmpty())
-                        <p>Nenhum leitor cadastrado.</p>
+                    <p>Nenhum leitor cadastrado.</p>
                     @else
-                        <table class="table table-striped table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th class="bg-secondary text-white">Nome</th>
-                                    <th class="bg-secondary text-white">Idade</th>
-                                    <th class="bg-secondary text-white">Telefone</th>
-                                    <th class="bg-secondary text-white">E-Mail</th>
-                                    <th class="bg-secondary text-white">CPF</th>
-                                    <th class="bg-secondary text-white">Data de Nascimento</th>
-                                    <th class="bg-secondary text-white">Histórico</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($leitores as $leitor)
-                                    <tr>
-                                        <td>{{ $leitor->nome }}</td>
-                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}
-                                        </td>
-                                        <td>{{ $leitor->telefone }}</td>
-                                        <td>{{ $leitor->email }}</td>
-                                        <td>{{ $leitor->cpf }}</td>
-                                        <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
-                                        </td>
-                                        <td>
-                                            <a href="{{ route('leitores.historico', $leitor->id) }}"
-                                                class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="bg-secondary text-white">Nome</th>
+                                <th class="bg-secondary text-white">Idade</th>
+                                <th class="bg-secondary text-white">Telefone</th>
+                                <th class="bg-secondary text-white">E-Mail</th>
+                                <th class="bg-secondary text-white">CPF</th>
+                                <th class="bg-secondary text-white">Data de Nascimento</th>
+                                <th class="bg-secondary text-white">Histórico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($leitores as $leitor)
+                            <tr>
+                                <td>{{ $leitor->nome }}</td>
+                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}
+                                </td>
+                                <td>{{ $leitor->telefone }}</td>
+                                <td>{{ $leitor->email }}</td>
+                                <td>{{ $leitor->cpf }}</td>
+                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
+                                </td>
+                                <td>
+                                    <a href="{{ route('leitores.historico', $leitor->id) }}"
+                                        class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                     @endif
                 </div>
             </div>

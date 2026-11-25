@@ -23,6 +23,7 @@ class CategoriaController extends Controller
             'nome.string' => 'O campo nome deve ser uma string.',
             'nome.max' => 'O campo nome não pode ter mais de 255 caracteres.',
             'nome.unique' => 'O nome da categoria já existe.',
+            'nome.regex' => 'Digite apenas letras para registrar a Categoria.'
         ]);
 
         Categoria::create($request->all());

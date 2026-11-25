@@ -20,19 +20,20 @@ class LeitorController extends Controller
             'telefone' => 'nullable|string|max:20|unique:leitores,telefone',
             'email' => 'nullable|email|max:255|unique:leitores,email',
             'cpf' => 'nullable|string|max:14|unique:leitores,cpf',
-            'data_nascimento' => 'nullable|date',
+            'data_nascimento' => 'nullable|date|before_or_equal:today',
+        ], [
+            'data_nascimento.before_or_equal' => 'A data não pode ser maior que hoje.',
         ]);
 
         Leitor::create($request->all());
 
         return redirect()->back()->with('success', 'Leitor cadastrado com sucesso.');
-
     }
 
     public function historico(int $id)
     {
         $leitor = Leitor::with('emprestimos.livro')->findOrFail($id);
-        
+
         return view('leitores.historico', compact('leitor'));
     }
 }
