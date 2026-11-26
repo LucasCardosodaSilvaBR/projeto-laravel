@@ -75,12 +75,12 @@
         <div class="row">
             <!-- Formulário de Cadastro -->
             <div class="col-md-4">
-                <div class="card shadow-sm border-3 p-4">
+                <div class="card shadow border-0 p-4">
                     <h4 class="mb-3">Nova Categoria</h4>
                     <form action="{{ route('categorias.store') }}" method="POST">
                         @csrf
-                        <div class="mb-3">
-                            <label for="nome" class="form-label">Nome da Categoria</label>
+                        <div class="mb-3 mt-2">
+                            <label for="nome" class="form-label fw-bold">Nome da Categoria:</label>
                             <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
                                 value="{{ old('nome') }}" required>
                             @error('nome')
@@ -94,7 +94,7 @@
 
             <!-- Tabela de Listagem -->
             <div class="col-md-8">
-                <div class="card shadow-sm border-3 p-4">
+                <div class="card shadow border-0 p-4">
                     <h4 class="mb-3">Categorias Cadastradas</h4>
                     <table class="table table-striped align-middle">
                         <thead>
