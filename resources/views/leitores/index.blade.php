@@ -86,7 +86,7 @@
             <div class="col-md-4">
                 <div class="card p-3 border-0 shadow">
                     <div class="card-header bg-white">
-                        <h5>Cadastrar Leitor</h5>
+                        <h4>Cadastrar Leitor</h4>
                     </div>
                     <div class="card-body">
                         <form action="{{ route('leitores.store') }}" method="POST">
@@ -144,7 +144,7 @@
             <div class="col-md-8">
                 <div class="card p-3 border-0 shadow">
                     <div class="card-header bg-white">
-                        <h5>Lista de Leitores</h5>
+                        <h4>Lista de Leitores</h4>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

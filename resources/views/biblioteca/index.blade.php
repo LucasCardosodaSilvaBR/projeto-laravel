@@ -73,19 +73,19 @@
 
         <!-- Mensagens de Feedback -->
         @if(session('sucesso'))
-        <div class="alert alert-success">{{ session('sucesso') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+            <div class="alert alert-success">{{ session('sucesso') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
         @if(session('erro'))
-        <div class="alert alert-danger">{{ session('erro') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+            <div class="alert alert-danger">{{ session('erro') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
         <!-- Cartões de Estatísticas -->
         <div class="row g-4 mb-5">
             <div class="col-md-3">
-                <div class="card p-3 border-0 shadow"style="background-color: #FFE9E1;">
+                <div class="card p-3 border-0 shadow" style="background-color: #FFE9E1;">
                     <h4 align='center'>Total de Livros</h5>
                         <p class="display-6 fw-bold" align='center'>{{ $totalLivros }}</p>
                 </div>
@@ -114,16 +114,20 @@
                                         <div class="col-md-6">
                                             <div class="card p-3 border-0 shadow">
                                                 <div class="card-header bg-white">
-                                                    <h5>Cadastrar Autor</h5>
+                                                    <h4>Cadastrar Autor</h4>
                                                 </div>
                                                 <div class="card-body">
                                                     <form action="{{ route('autor.salvar') }}" method="POST">
                                                         @csrf
                                                         <div class="mt-3">
-                                                            <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
-                                                                value="{{ old('nome') }}" placeholder="Nome do Autor" required>
+                                                            <label for="titulo" class="form-label fw-bold">Nome do
+                                                                Autor:</label>
+                                                            <input type="text" name="nome"
+                                                                class="form-control @error('nome') is-invalid @enderror"
+                                                                value="{{ old('nome') }}"
+                                                                placeholder="Ex: Machado de Assis" required>
                                                             @error('nome')
-                                                            <div class="invalid-feedback">{{ $message }}</div>
+                                                                <div class="invalid-feedback">{{ $message }}</div>
                                                             @enderror
                                                         </div>
                                                         <button type="submit"
@@ -135,64 +139,70 @@
 
                                         <!-- Formulário de Livro -->
                                         <div class="col-md-6">
-                                            <div class="card p-4 border-0 shadow">
+                                            <div class="card p-3 border-0 shadow">
+                                                <div class="card-header bg-white">
+                                                    <h4>Cadastrar Novo Livro</h4>
+                                                </div>
+                                                <div class="card-body">
 
-                                                <form action="{{ route('livro.salvar') }}" method="POST">
-                                                    @csrf
-                                                    <div class="row">
-                                                        <h5>Cadastrar Novo Livro</h5>
+                                                    <form action="{{ route('livro.salvar') }}" method="POST">
+                                                        @csrf
+                                                        <div class="row">
+                                                            <div class="w-100 mt-4">
+                                                                <label for="titulo" class="form-label fw-bold">Título do
+                                                                    Livro:</label>
+                                                                <input type="text" name="titulo" id="titulo"
+                                                                    class="form-control"
+                                                                    placeholder="Ex: Memórias Póstumas de Brás Cubas"
+                                                                    style="width:80%" required>
+                                                            </div>
+                                                            <div class="w-100 mt-2">
+                                                                <label for="autor"
+                                                                    class="form-label fw-bold">Autor:</label>
+                                                                <select name="autor_id" id="autor" class="form-select"
+                                                                    style="width:50%" required>
+                                                                    <option value="">Selecione o Autor</option>
+                                                                    @foreach($autores as $autor)
+                                                                        <option value="{{ $autor->id }}">{{ $autor->nome }}
+                                                                        </option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                            <div class="w-100 mt-2">
+                                                                <label for="categoria"
+                                                                    class="form-label fw-bold">Categoria:</label>
+                                                                <select name="categoria_id" id="categoria"
+                                                                    class="form-select" style="width:50%" required>
+                                                                    <option value="">Selecione a Categoria</option>
+                                                                    @foreach($categorias as $categoria)
+                                                                        <option value="{{ $categoria->id }}">
+                                                                            {{ $categoria->nome }}
+                                                                        </option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                            <div class="w-100 mt-2">
+                                                                <label for="ano" class="form-label fw-bold">Ano:</label>
+                                                                <input type="number" id="ano" min="0"
+                                                                    name="ano_publicacao" class="form-control w-25"
+                                                                    placeholder="Ex: {{ now()->year }}" required>
+                                                            </div>
+                                                            <div class="w-100 mt-2">
+                                                                <label for="qtd" class="form-label fw-bold">Quantidade
+                                                                    de
+                                                                    Cópias:</label>
+                                                                <input type="number" id="qtd" min="1" name="quantidade"
+                                                                    class="form-control" style="width:15%" required>
 
+                                                            </div>
 
-                                                        <div class="w-100 mt-4">
-                                                            <label for="titulo" class="form-label fw-bold">Título do
-                                                                Livro:</label>
-                                                            <input type="text" name="titulo" id="titulo"
-                                                                class="form-control" placeholder="Título do Livro"
-                                                                style="width:80%" required>
-                                                        </div>
-                                                        <div class="w-100 mt-2">
-                                                            <label for="autor" class="form-label fw-bold">Autor:</label>
-                                                            <select name="autor_id" id="autor" class="form-select"
-                                                                style="width:50%" required>
-                                                                <option value="">Selecione o Autor</option>
-                                                                @foreach($autores as $autor)
-                                                                <option value="{{ $autor->id }}">{{ $autor->nome }}
-                                                                </option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                        <div class="w-100 mt-2">
-                                                            <label for="categoria"
-                                                                class="form-label fw-bold">Categoria:</label>
-                                                            <select name="categoria_id" id="categoria"
-                                                                class="form-select" style="width:50%" required>
-                                                                <option value="">Selecione a Categoria</option>
-                                                                @foreach($categorias as $categoria)
-                                                                <option value="{{ $categoria->id }}">
-                                                                    {{ $categoria->nome }}
-                                                                </option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                        <div class="w-100 mt-2">
-                                                            <label for="ano" class="form-label fw-bold">Ano:</label>
-                                                            <input type="number" id="ano" min="0" name="ano_publicacao"
-                                                                class="form-control w-25" placeholder="Ano" required>
-                                                        </div>
-                                                        <div class="w-100 mt-2">
-                                                            <label for="qtd" class="form-label fw-bold">Quantidade de
-                                                                Cópias:</label>
-                                                            <input type="number" id="qtd" min="1" name="quantidade"
-                                                                class="form-control" style="width:15%" required>
-
-                                                        </div>
-
-                                                        <div class="col-12 mt-4 text-center">
-                                                            <button type="submit"
-                                                                class="btn btn-success w-75 fw-bold">Cadastrar
-                                                                Livro</button>
-                                                        </div>
-                                                </form>
+                                                            <div class="col-12 mt-4 text-center">
+                                                                <button type="submit"
+                                                                    class="btn btn-success w-75 fw-bold">Cadastrar
+                                                                    Livro</button>
+                                                            </div>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -201,8 +211,8 @@
                                 </div>
 
                                 <!-- Lista de Livros -->
-                                <div class="card border-0 shadow mt-6">
-                                    <div class="card-header bg-white fw-bold py-4">
+                                <div class="card border-0 shadow mt-6 p-3 align-middle">
+                                    <div class="card-header bg-white fw-bold">
                                         <h3>Livros no Acervo</h3>
                                     </div>
                                     <div class="card-body">
@@ -222,75 +232,85 @@
                                                 </thead>
                                                 <tbody>
                                                     @forelse($livros as $livro)
-                                                    <tr>
-                                                        <td><strong>{{ $livro->titulo }}</strong></td>
-                                                        <td>{{ $livro->autor->nome }}</td>
-                                                        <td>{{ $livro->categoria->nome ?? 'Sem Categoria' }}</td>
-                                                        <td>{{ $livro->ano_publicacao }}</td>
-                                                        <td>{{ $livro->quantidade_disponivel }} de {{ $livro->quantidade_total }}
-                                                            <form action="{{ route('livro.adicionar-copias', $livro->id) }}"
-                                                                method="POST" class="d-flex align-items-center gap-1 mt-2">
-                                                                @csrf
-                                                                <input type="number" name="quantidade"
-                                                                    class="form-control form-control-sm text-center" value="1"
-                                                                    min="1" style="width: 60px;" required
-                                                                    title="Quantidade a adicionar">
-                                                                <button type="submit"
-                                                                    class="btn btn-sm btn-outline-primary text-nowrap"
-                                                                    title="Adicionar Cópias">+ Cópias</button>
-                                                            </form>
-                                                        </td>
-                                                        <td>
-                                                            <span
-                                                                class="badge {{ $livro->quantidade_disponivel > 0 ? 'bg-success' : 'bg-danger' }}">
-                                                                {{ $livro->quantidade_disponivel > 0 ? 'Disponível' : 'Esgotado' }}
-                                                            </span>
-
-
-                                                        </td>
-                                                        <td>
-                                                            @if($livro->quantidade_disponivel > 0)
-                                                            <form action="{{ route('livro.emprestar', $livro->id) }}" method="POST"
-                                                                class="d-flex gap-2">
-                                                                @csrf
-                                                                <select name="leitor_id" class="form-select form-select-sm"
-                                                                    required>
-                                                                    <option value="">Selecione o Leitor a emprestar</option>
-                                                                    @foreach($leitores as $leitor)
-                                                                    <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                                <button type="submit"
-                                                                    class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
-                                                            </form>
-                                                            @else
-                                                            <span class="text-muted">Sem cópias disponíveis.</span>
-                                                            @endif
-                                                            @if($livro->quantidade_disponivel < $livro->quantidade_total)
-                                                                <form action="{{ route('livro.devolver', $livro->id) }}" method="POST"
-                                                                    class="d-flex gap-2 mt-2">
+                                                        <tr>
+                                                            <td><strong>{{ $livro->titulo }}</strong></td>
+                                                            <td>{{ $livro->autor->nome }}</td>
+                                                            <td>{{ $livro->categoria->nome ?? 'Sem Categoria' }}</td>
+                                                            <td>{{ $livro->ano_publicacao }}</td>
+                                                            <td>{{ $livro->quantidade_disponivel }} de
+                                                                {{ $livro->quantidade_total }}
+                                                                <form
+                                                                    action="{{ route('livro.adicionar-copias', $livro->id) }}"
+                                                                    method="POST"
+                                                                    class="d-flex align-items-center gap-1 mt-2">
                                                                     @csrf
-                                                                    <select name="leitor_id" class="form-select form-select-sm"
-                                                                        required>
-                                                                        <option value="">Selecione o Leitor a devolver</option>
-                                                                        @foreach($leitores as $leitor)
-                                                                        <option value="{{ $leitor->id }}">{{ $leitor->nome }}</option>
-                                                                        @endforeach
-                                                                    </select>
+                                                                    <input type="number" name="quantidade"
+                                                                        class="form-control form-control-sm text-center"
+                                                                        value="1" min="1" style="width: 60px;" required
+                                                                        title="Quantidade a adicionar">
                                                                     <button type="submit"
-                                                                        class="btn btn-sm btn-outline-success text-nowrap">Devolver</button>
+                                                                        class="btn btn-sm btn-outline-primary text-nowrap"
+                                                                        title="Adicionar Cópias">+ Cópias</button>
                                                                 </form>
+                                                            </td>
+                                                            <td>
+                                                                <span
+                                                                    class="badge {{ $livro->quantidade_disponivel > 0 ? 'bg-success' : 'bg-danger' }}">
+                                                                    {{ $livro->quantidade_disponivel > 0 ? 'Disponível' : 'Esgotado' }}
+                                                                </span>
+
+
+                                                            </td>
+                                                            <td>
+                                                                @if($livro->quantidade_disponivel > 0)
+                                                                    <form action="{{ route('livro.emprestar', $livro->id) }}"
+                                                                        method="POST" class="d-flex gap-2">
+                                                                        @csrf
+                                                                        <select name="leitor_id"
+                                                                            class="form-select form-select-sm" required>
+                                                                            <option value="">Selecione o Leitor a emprestar
+                                                                            </option>
+                                                                            @foreach($leitores as $leitor)
+                                                                                <option value="{{ $leitor->id }}">
+                                                                                    {{ $leitor->nome }}
+                                                                                </option>
+                                                                            @endforeach
+                                                                        </select>
+                                                                        <button type="submit"
+                                                                            class="btn btn-sm btn-outline-warning text-nowrap">Emprestar</button>
+                                                                    </form>
                                                                 @else
-                                                                <span class="text-muted">Todos as cópias deste livro estão
-                                                                    disponíveis.</span>
+                                                                    <span class="text-muted">Sem cópias disponíveis.</span>
                                                                 @endif
-                                                        </td>
-                                                    </tr>
+                                                                @if($livro->quantidade_disponivel < $livro->quantidade_total)
+                                                                    <form action="{{ route('livro.devolver', $livro->id) }}"
+                                                                        method="POST" class="d-flex gap-2 mt-2">
+                                                                        @csrf
+                                                                        <select name="leitor_id"
+                                                                            class="form-select form-select-sm" required>
+                                                                            <option value="">Selecione o Leitor a devolver
+                                                                            </option>
+                                                                            @foreach($leitores as $leitor)
+                                                                                <option value="{{ $leitor->id }}">
+                                                                                    {{ $leitor->nome }}
+                                                                                </option>
+                                                                            @endforeach
+                                                                        </select>
+                                                                        <button type="submit"
+                                                                            class="btn btn-sm btn-outline-success text-nowrap">Devolver</button>
+                                                                    </form>
+                                                                @else
+                                                                    <span class="text-muted">Todos as cópias deste livro estão
+                                                                        disponíveis.</span>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
                                                     @empty
-                                                    <tr>
-                                                        <td colspan="7" class="text-center text-muted">Nenhum livro cadastrado no
-                                                            sistema.</td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td colspan="7" class="text-center text-muted">Nenhum livro
+                                                                cadastrado no
+                                                                sistema.</td>
+                                                        </tr>
                                                     @endforelse
                                                 </tbody>
                                             </table>

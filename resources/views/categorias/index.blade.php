@@ -75,47 +75,58 @@
         <div class="row">
             <!-- Formulário de Cadastro -->
             <div class="col-md-4">
-                <div class="card shadow border-0 p-4">
-                    <h4 class="mb-3">Nova Categoria</h4>
-                    <form action="{{ route('categorias.store') }}" method="POST">
-                        @csrf
-                        <div class="mb-3 mt-2">
-                            <label for="nome" class="form-label fw-bold">Nome da Categoria:</label>
-                            <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
-                                value="{{ old('nome') }}" required>
-                            @error('nome')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <button type="submit" class="btn btn-success w-100">Salvar Categoria</button>
-                    </form>
+                <div class="card shadow border-0 p-3">
+                    <div class="card-header bg-white">
+                        <h4>Nova Categoria</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('categorias.store') }}" method="POST">
+                            @csrf
+                            <div class="mb-3 mt-2">
+                                <label for="nome" class="form-label fw-bold">Nome da Categoria:</label>
+                                <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
+                                    value="{{ old('nome') }}" placeholder="Ex: Romance" required>
+                                @error('nome')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <button type="submit" class="btn btn-success w-100 fw-bold">Salvar Categoria</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
             <!-- Tabela de Listagem -->
             <div class="col-md-8">
-                <div class="card shadow border-0 p-4">
-                    <h4 class="mb-3">Categorias Cadastradas</h4>
-                    <table class="table table-striped align-middle">
-                        <thead>
-                            <tr>
-                                <th class="bg-secondary text-white">Nome</th>
-                                <th class="bg-secondary text-white">Criado em</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($categorias as $categoria)
-                                <tr>
-                                    <td>{{ $categoria->nome }}</td>
-                                    <td>{{ $categoria->created_at->format('d/m/Y || H:i') ?? 'N/A' }}</td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                <div class="card shadow border-0 p-3">
+                    <div class="card-header bg-white">
+                        <h4>Categorias Cadastradas</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th class="bg-secondary text-white">Nome</th>
+                                        <th class="bg-secondary text-white">Criado em</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($categorias as $categoria)
+                                        <tr>
+                                            <td>{{ $categoria->nome }}</td>
+                                            <td>{{ $categoria->created_at->format('d/m/Y || H:i') ?? 'N/A' }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
