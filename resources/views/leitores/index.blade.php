@@ -75,10 +75,10 @@
 
         <!-- Mensagens de Feedback -->
         @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert alert-success">{{ session('success') }}</div>
         @endif
         @if(session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
+            <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
 
         <div class="row g-4 mb-5">
@@ -93,26 +93,42 @@
                             @csrf
                             <div class="mb-3">
                                 <label for="nome" class="fw-bold mb-1">Nome:</label>
-                                <input type="text" name="nome" id="nome" class="form-control" placeholder="Ex: Michael" required>
+                                <input type="text" name="nome" id="nome" class="form-control" placeholder="Ex: Michael"
+                                    required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="fw-bold mb-1">Email:</label>
+                                <input type="email" name="email" id="email" class="form-control"
+                                    placeholder="Ex: michael@gmail.com" required>
                             </div>
                             <div class="mb-3">
                                 <label for="telefone" class="fw-bold mb-1">Telefone:</label>
-                                <input type="text" name="telefone" id="telefone" class="form-control" placeholder="Ex: (21) 99999-9999" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="fw-bold mb-1">Email:</label>
-                                <input type="email" name="email" id="email" class="form-control" placeholder="Ex: michael@gmail.com" required>
+                                <input type="text" name="telefone" id="telefone" value="{{ old('telefone') }}"
+                                    class="form-control @error('telefone') is-invalid @enderror"
+                                    placeholder="Ex: (00) 00000-0000" maxlength="15" inputmode="numeric"
+                                    data-mask="telefone" required>
+                                @error('telefone')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="mb-3">
                                 <label for="cpf" class="fw-bold mb-1">CPF:</label>
-                                <input type="text" name="cpf" id="cpf" class="form-control" placeholder="XXX.XXX.XXX-XX" required>
+                                <input type="text" name="cpf" id="cpf" value="{{ old('cpf') }}"
+                                    class="form-control @error('cpf') is-invalid @enderror"
+                                    placeholder="Ex: XXX.XXX.XXX-XX" maxlength="14" inputmode="numeric" data-mask="cpf"
+                                    required>
+                                @error('cpf')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="mb-3">
                                 <label for="data_nascimento" class="fw-bold mb-1">Data de Nascimento:</label>
-                                <input type="date" name="data_nascimento" id="data_nascimento" class="form-control @error('data_nascimento') is-invalid @enderror"
+                                <input type="date" name="data_nascimento" id="data_nascimento"
+                                    class="form-control @error('data_nascimento') is-invalid @enderror"
                                     placeholder="Data" value="{{ old('data_nascimento') }}" required>
                                 @error('data_nascimento')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -127,46 +143,92 @@
             <!-- Lista de Leitores -->
             <div class="col-md-8">
                 <div class="card p-3 border-0 shadow">
-                    <h5>Lista de Leitores</h5>
-                    @if($leitores->isEmpty())
-                    <p>Nenhum leitor cadastrado.</p>
-                    @else
-                    <table class="table table-striped table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th class="bg-secondary text-white">Nome</th>
-                                <th class="bg-secondary text-white">Idade</th>
-                                <th class="bg-secondary text-white">Telefone</th>
-                                <th class="bg-secondary text-white">E-Mail</th>
-                                <th class="bg-secondary text-white">CPF</th>
-                                <th class="bg-secondary text-white">Data de Nascimento</th>
-                                <th class="bg-secondary text-white">Histórico</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($leitores as $leitor)
-                            <tr>
-                                <td>{{ $leitor->nome }}</td>
-                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}
-                                </td>
-                                <td>{{ $leitor->telefone }}</td>
-                                <td>{{ $leitor->email }}</td>
-                                <td>{{ $leitor->cpf }}</td>
-                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
-                                </td>
-                                <td>
-                                    <a href="{{ route('leitores.historico', $leitor->id) }}"
-                                        class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    @endif
+                    <div class="card-header bg-white">
+                        <h5>Lista de Leitores</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            @if($leitores->isEmpty())
+                                <p>Nenhum leitor cadastrado.</p>
+                            @else
+                                <table class="table table-striped table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="bg-secondary text-white">Nome</th>
+                                            <th class="bg-secondary text-white">Idade</th>
+                                            <th class="bg-secondary text-white">Telefone</th>
+                                            <th class="bg-secondary text-white">E-Mail</th>
+                                            <th class="bg-secondary text-white">CPF</th>
+                                            <th class="bg-secondary text-white">Data de Nascimento</th>
+                                            <th class="bg-secondary text-white">Histórico</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($leitores as $leitor)
+                                            <tr>
+                                                <td>{{ $leitor->nome }}</td>
+                                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->age : 'N/A' }}
+                                                </td>
+                                                <td>{{ $leitor->telefone }}</td>
+                                                <td>{{ $leitor->email }}</td>
+                                                <td>{{ $leitor->cpf }}</td>
+                                                <td>{{ $leitor->data_nascimento ? \Carbon\Carbon::parse($leitor->data_nascimento)->format('d/m/Y') : 'N/A' }}
+                                                </td>
+                                                <td>
+                                                    <a href="{{ route('leitores.historico', $leitor->id) }}"
+                                                        class="btn btn-info btn-sm"><strong>Ver Histórico</strong></a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mascaras = {
+                cpf: function (valor) {
+                    return valor
+                        .replace(/\D/g, '')
+                        .slice(0, 11)
+                        .replace(/(\d{3})(\d)/, '$1.$2')
+                        .replace(/(\d{3})(\d)/, '$1.$2')
+                        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                },
+                telefone: function (valor) {
+                    const digitos = valor.replace(/\D/g, '').slice(0, 11);
+                    if (digitos.length <= 10) {
+                        return digitos
+                            .replace(/(\d{2})(\d)/, '($1) $2')
+                            .replace(/(\d{4})(\d{1,4})$/, '$1-$2');
+                    }
+                    return digitos
+                        .replace(/(\d{2})(\d)/, '($1) $2')
+                        .replace(/(\d{5})(\d{1,4})$/, '$1-$2');
+                }
+            };
+
+            document.querySelectorAll('input[data-mask]').forEach(function (input) {
+                const tipo = input.getAttribute('data-mask');
+                const aplicador = mascaras[tipo];
+                if (!aplicador) return;
+
+                if (input.value) {
+                    input.value = aplicador(input.value);
+                }
+
+                input.addEventListener('input', function () {
+                    this.value = aplicador(this.value);
+                });
+            });
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>

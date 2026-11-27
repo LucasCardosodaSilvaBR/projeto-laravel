@@ -17,12 +17,16 @@ class LeitorController extends Controller
     {
         $request->validate([
             'nome' => 'required|string|max:255',
-            'telefone' => 'nullable|string|max:20|unique:leitores,telefone',
+            'telefone' => 'nullable|string|regex:/^\(\d{2}\)\s\d{4,5}-\d{4}$/|max:20|unique:leitores,telefone',
             'email' => 'nullable|email|max:255|unique:leitores,email',
-            'cpf' => 'nullable|string|max:14|unique:leitores,cpf',
+            'cpf' => 'nullable|string|regex:/^\d{3}\.\d{3}\.\d{3}-\d{2}$/|max:14|unique:leitores,cpf',
             'data_nascimento' => 'nullable|date|before_or_equal:today',
         ], [
             'data_nascimento.before_or_equal' => 'A data não pode ser maior que hoje.',
+            'cpf.regex' => 'Informe um CPF válido no formato 000.000.000-00.',
+            'cpf.unique' => 'Este CPF já está cadastrado.',
+            'telefone.regex' => 'Informe um telefone válido no formato (00) 00000-0000.',
+            'telefone.unique' => 'Este telefone já está cadastrado.'
         ]);
 
         Leitor::create($request->all());
