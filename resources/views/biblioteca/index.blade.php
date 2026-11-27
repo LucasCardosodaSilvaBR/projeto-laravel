@@ -85,47 +85,51 @@
         <!-- Cartões de Estatísticas -->
         <div class="row g-4 mb-5">
             <div class="col-md-3">
-                <div class="card p-3 border-0 shadow">
+                <div class="card p-3 border-0 shadow"style="background-color: #FFE9E1;">
                     <h4 align='center'>Total de Livros</h5>
                         <p class="display-6 fw-bold" align='center'>{{ $totalLivros }}</p>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card p-3 border-0 shadow">
+                <div class="card p-3 border-0 shadow" style="background-color: #FFE9E1;">
                     <h4 align='center'>Cópias Disponíveis</h5>
                         <p class="display-6 fw-bold" align='center'">{{ $totalDisponiveis }}</p>
                 </div>
             </div>
             <div class=" col-md-3">
-                        <div class="card p-3 border-0 shadow">
+                        <div class="card p-3 border-0 shadow" style="background-color: #FFE9E1;">
                             <h4 align='center'>Empréstimos Ativos</h5>
                                 <p class="display-6 fw-bold" align='center'">{{ $totalEmprestados }}</p>
                 </div>
             </div>
             <div class=" col-md-3">
-                                <div class="card p-3 border-0 shadow me-4">
+                                <div class="card p-3 border-0 shadow me-4" style="background-color: #FFE9E1;">
                                     <h4 align='center'>Total de Leitores</h5>
                                         <p class="display-6 fw-bold" align='center'">{{ $totalLeitores }}</p>
                 </div>
             </div>
 
             <div class=" row g-4 mb-5">
-               <!-- Formulário de Autor -->
+                                            <!-- Formulário de Autor -->
                                         <div class="col-md-6">
-                                            <div class="card p-4 border-0 shadow">
-                                                <h5>Cadastrar Autor</h5>
-                                                <form action="{{ route('autor.salvar') }}" method="POST">
-                                                    @csrf
-                                                    <div class="mt-3">
-                                                        <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
-                                                            value="{{ old('nome') }}" placeholder="Nome do Autor" required>
-                                                        @error('nome')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                        @enderror
-                                                    </div>
-                                                    <button type="submit"
-                                                        class="btn btn-success w-100 fw-bold mt-3">Adicionar</button>
-                                                </form>
+                                            <div class="card p-3 border-0 shadow">
+                                                <div class="card-header bg-white">
+                                                    <h5>Cadastrar Autor</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <form action="{{ route('autor.salvar') }}" method="POST">
+                                                        @csrf
+                                                        <div class="mt-3">
+                                                            <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
+                                                                value="{{ old('nome') }}" placeholder="Nome do Autor" required>
+                                                            @error('nome')
+                                                            <div class="invalid-feedback">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                        <button type="submit"
+                                                            class="btn btn-success w-100 fw-bold mt-3">Adicionar</button>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -190,7 +194,7 @@
                                                         </div>
                                                 </form>
                                             </div>
-                                        </div>                             
+                                        </div>
 
 
 

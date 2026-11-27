@@ -85,38 +85,42 @@
             <!-- Formulário de Leitor -->
             <div class="col-md-4">
                 <div class="card p-3 border-0 shadow">
-                    <h5>Cadastrar Leitor</h5>
-                    <form action="{{ route('leitores.store') }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label for="nome" class="fw-bold mb-1">Nome:</label>
-                            <input type="text" name="nome" id="nome" class="form-control" placeholder="Ex: Michael" required>
-                        </div>
-                        <div class="mb-3">
-                             <label for="telefone" class="fw-bold mb-1">Telefone:</label>
-                            <input type="text" name="telefone" id="telefone" class="form-control" placeholder="Ex: (21) 99999-9999" required>
-                        </div>
-                        <div class="mb-3">
-                             <label for="email" class="fw-bold mb-1">Email:</label>
-                            <input type="email" name="email" id="email" class="form-control" placeholder="Ex: michael@gmail.com" required>
-                        </div>
-                        <div class="mb-3">
-                             <label for="cpf" class="fw-bold mb-1">CPF:</label>
-                            <input type="text" name="cpf" id="cpf" class="form-control" placeholder="XXX.XXX.XXX-XX" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="data_nascimento" class="fw-bold mb-1">Data de Nascimento:</label>
-                            <input type="date" name="data_nascimento" id="data_nascimento" class="form-control @error('data_nascimento') is-invalid @enderror" 
-                            placeholder="Data" value="{{ old('data_nascimento') }}" required>
-                            @error('data_nascimento')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                    <div class="card-header bg-white">
+                        <h5>Cadastrar Leitor</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('leitores.store') }}" method="POST">
+                            @csrf
+                            <div class="mb-3">
+                                <label for="nome" class="fw-bold mb-1">Nome:</label>
+                                <input type="text" name="nome" id="nome" class="form-control" placeholder="Ex: Michael" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="telefone" class="fw-bold mb-1">Telefone:</label>
+                                <input type="text" name="telefone" id="telefone" class="form-control" placeholder="Ex: (21) 99999-9999" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="fw-bold mb-1">Email:</label>
+                                <input type="email" name="email" id="email" class="form-control" placeholder="Ex: michael@gmail.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cpf" class="fw-bold mb-1">CPF:</label>
+                                <input type="text" name="cpf" id="cpf" class="form-control" placeholder="XXX.XXX.XXX-XX" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="data_nascimento" class="fw-bold mb-1">Data de Nascimento:</label>
+                                <input type="date" name="data_nascimento" id="data_nascimento" class="form-control @error('data_nascimento') is-invalid @enderror"
+                                    placeholder="Data" value="{{ old('data_nascimento') }}" required>
+                                @error('data_nascimento')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
 
 
-                        <button type="submit" class="btn btn-success w-100 fw-bold mt-3">Adicionar</button>
-                    </form>
+                            <button type="submit" class="btn btn-success w-100 fw-bold mt-3">Adicionar</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
