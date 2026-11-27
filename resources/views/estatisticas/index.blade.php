@@ -53,26 +53,26 @@
         <!-- Card de Resumo Geral -->
         <div class="row g-3 mb-4">
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm bg-white p-3">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
                     <h6 class="text-uppercase small mb-1">Total Geral de Empréstimos</h6>
                     <h3 class="mb-0 fw-bold">{{ $totalEmprestimos }}</h3>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm bg-white p-3">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
                     <h6 class="text-uppercase small mb-1">Categorias Analisadas</h6>
                     <h3 class="mb-0 fw-bold">{{ $categorias->count() }}</h3>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm bg-white p-3">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
                     <h6 class="text-uppercase small mb-1">Livros Únicos no Acervo</h6>
                     <h3 class="mb-0 fw-bold">{{ $livros->count() }}</h3>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mt-3">
             <!-- Coluna 1: Empréstimos por Categoria -->
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm h-100">
