@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Leitor;
 use Illuminate\Http\Request;
+use App\Rules\ValidarCpf;
 
 class LeitorController extends Controller
 {
@@ -17,11 +18,12 @@ class LeitorController extends Controller
     {
         $request->validate([
             'nome' => 'required|string|max:255',
-            'telefone' => 'nullable|string|regex:/^\(\d{2}\)\s\d{4,5}-\d{4}$/|max:20|unique:leitores,telefone',
-            'email' => 'nullable|email|max:255|unique:leitores,email',
-            'cpf' => 'nullable|string|regex:/^\d{3}\.\d{3}\.\d{3}-\d{2}$/|max:14|unique:leitores,cpf',
-            'data_nascimento' => 'nullable|date|before_or_equal:today',
-        ], [
+            'telefone' => ['required', 'string', 'regex:/^\(\d{2}\)\s\d{4,5}-\d{4}$/', 'max:20', 'unique:leitores,telefone',],
+            'email' => ['required', 'email', 'max:255', 'unique:leitores,email',],
+            'cpf' => ['required', 'string', 'regex:/^\d{3}\.\d{3}\.\d{3}-\d{2}$/', 'max:14', 'unique:leitores,cpf', new ValidarCpf(),],
+            'data_nascimento' => ['required', 'date', 'before_or_equal:today',],
+        
+            ], [
             'data_nascimento.before_or_equal' => 'A data não pode ser maior que hoje.',
             'cpf.regex' => 'Informe um CPF válido no formato 000.000.000-00.',
             'cpf.unique' => 'Este CPF já está cadastrado.',
