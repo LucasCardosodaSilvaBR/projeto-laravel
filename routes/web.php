@@ -15,18 +15,20 @@ Route::middleware('guest')->group(function () {
     Route::post('/cadastro', [AuthController::class, 'register'])->name('register.store');
 });
 
+    Route::get('/', [BibliotecaController::class, 'index'])->name('biblioteca.index');
+    Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
+    Route::get('/estatisticas', [EstatisticaController::class, 'index'])->name('estatisticas.index');
+    Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/', [BibliotecaController::class, 'index'])->name('biblioteca.index');
     Route::post('/autor', [BibliotecaController::class, 'salvarAutor'])->name('autor.salvar');
     Route::post('/livro', [BibliotecaController::class, 'salvarLivro'])->name('livro.salvar');
     Route::post('/livro/{id}/adicionar-copias', [BibliotecaController::class, 'adicionarCopias'])->name('livro.adicionar-copias');
     Route::post('/livro/{id}/emprestar', [BibliotecaController::class, 'emprestar'])->name('livro.emprestar');
     Route::post('/livro/{id}/devolver', [BibliotecaController::class, 'devolver'])->name('livro.devolver');
-    Route::get('/leitores', [LeitorController::class, 'index'])->name('leitores.index');
     Route::post('/leitores', [LeitorController::class, 'store'])->name('leitores.store');
     Route::get('/leitores/{id}/historico', [LeitorController::class, 'historico'])->name('leitores.historico');
-    Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
     Route::post('/categorias', [CategoriaController::class, 'store'])->name('categorias.store');
-    Route::get('/estatisticas', [EstatisticaController::class, 'index'])->name('estatisticas.index');
+
 });
