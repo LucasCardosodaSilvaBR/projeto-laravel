@@ -52,7 +52,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="text-center">Nenhum empréstimo encontrado para este leitor.</td>
+                    <td colspan="5" class="text-center">Nenhum empréstimo encontrado para este leitor.</td>
                 </tr>
             @endforelse
         </tbody>
