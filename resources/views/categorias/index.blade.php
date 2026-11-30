@@ -55,14 +55,27 @@
                 <strong>Menu</strong>
             </button>
             <div class="d-flex align-items-center gap-3">
-                <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário"
-                        class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
-                </form>
+                @auth
+                    <span class="text-muted"><img src="{{ asset('images/icone-usuario.png') }}" alt="Ícone de Usuário"
+                            class="img-fluid" style="max-width: 50px;"> Olá, {{ auth()->user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                    </form>
+                @else
+                    <form action="{{ route('login') }}">
+                        <button type="submit" class="btn btn-success fw-bold">Entrar</button>
+                    </form>
+                @endauth
             </div>
         </div>
+         @guest
+            <div class="alert alert-info">
+                Modo <strong>visitante</strong> (somente leitura). Faça login para cadastrar, emprestar, devolver ou
+                alterar
+                dados.
+            </div>
+        @endguest
 
         <h1 class="mb-4">📋 Painel de Categorias</h1>
 
@@ -73,7 +86,8 @@
         @endif
 
         <div class="row">
-            <!-- Formulário de Cadastro -->
+        @auth    
+        <!-- Formulário de Cadastro -->
             <div class="col-md-4">
                 <div class="card shadow border-0 p-3">
                     <div class="card-header bg-white">
@@ -95,9 +109,10 @@
                     </div>
                 </div>
             </div>
+            @endauth
 
             <!-- Tabela de Listagem -->
-            <div class="col-md-8">
+            <div class="@auth col-md-8 @else col-12 @endauth">
                 <div class="card shadow border-0 p-3">
                     <div class="card-header bg-white">
                         <h4>Categorias Cadastradas</h4>
