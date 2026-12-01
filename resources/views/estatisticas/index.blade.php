@@ -8,9 +8,18 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
+    <style>
+        .bg-custom {
+            background-image: url("{{ asset('images/background-biblioteca.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+            height: 100vh;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body class="bg-custom">
     <!-- Estrutura e conteúdos da Navbar vertical -->
     <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
         <div class="offcanvas-header">
@@ -37,7 +46,7 @@
             </div>
         </div>
     </div>
-    <div class="container py-5">
+    <div class="container p-5 bg-white rounded-4">
         <!-- Cabeçalho -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
@@ -71,11 +80,31 @@
                 </div>
             </div>
         </div>
+         <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
+                    <h6 class="text-uppercase small mb-1">Cópias Totais</h6>
+                    <h3 class="mb-0 fw-bold">{{ $totalLivros }}</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
+                    <h6 class="text-uppercase small mb-1">Cópias Disponíveis</h6>
+                    <h3 class="mb-0 fw-bold">{{ $totalDisponiveis }}</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3" style="background-color: #FFE9E1;">
+                    <h6 class="text-uppercase small mb-1">Cópias Emprestadas</h6>
+                    <h3 class="mb-0 fw-bold">{{ $totalEmprestados}}</h3>
+                </div>
+            </div>
+        </div>
 
         <div class="row g-4 mt-3">
             <!-- Coluna 1: Empréstimos por Categoria -->
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm h-100">
+                <div class="card border-0 shadow h-100">
                     <div class="card-header bg-white fw-bold py-3">
                         Empréstimos por Categoria
                     </div>
@@ -106,7 +135,7 @@
 
             <!-- Coluna 2: Empréstimos por Livro (Barras de Progresso) -->
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm h-100">
+                <div class="card border-0 shadow h-100">
                     <div class="card-header bg-white fw-bold py-3">
                         Participação por Livro (%)
                     </div>
@@ -139,7 +168,7 @@
         </div>
 
         <!-- Tabela Detalhada por Livro -->
-        <div class="card border-0 shadow-sm mt-4">
+        <div class="card border-0 shadow mt-4">
             <div class="card-header bg-white fw-bold py-3">
                 Detalhamento Numérico por Livro
             </div>

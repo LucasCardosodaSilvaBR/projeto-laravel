@@ -12,6 +12,9 @@ class EstatisticaController extends Controller{
 public function index()
 {
     $totalEmprestimos = Emprestimo::count();
+    $totalDisponiveis = Livro::sum('quantidade_disponivel');
+    $totalLivros = Livro::sum('quantidade_total');
+    $totalEmprestados = Livro::sum('quantidade_total') - $totalDisponiveis;
 
     // 1. Empréstimos por Livro (com contagem via withCount)
     $livros = Livro::with(['autor', 'categoria'])
@@ -67,7 +70,10 @@ public function index()
     return view('estatisticas.index', compact(
         'totalEmprestimos',
         'livros',
-        'categorias'
+        'categorias',
+        'totalLivros',
+        'totalEmprestados',
+        'totalDisponiveis'
     ));
 }
 }

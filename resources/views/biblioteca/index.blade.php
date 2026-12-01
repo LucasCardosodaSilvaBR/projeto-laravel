@@ -96,6 +96,7 @@
             </div>
         @endif
         <!-- Cartões de Estatísticas -->
+         @auth
         <div class="row g-4 mb-5">
             <div class="col-md-3">
                 <div class="card p-3 border-0 shadow" style="background-color: #FFE9E1;">
@@ -121,6 +122,7 @@
                                         <p class="display-6 fw-bold" align='center'">{{ $totalLeitores }}</p>
                 </div>
             </div>
+            @endauth
             @auth
                 <div class=" row g-4 mb-5">
                                             <!-- Formulário de Autor -->

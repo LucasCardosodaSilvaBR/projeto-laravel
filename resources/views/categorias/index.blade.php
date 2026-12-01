@@ -129,7 +129,7 @@
                                 <tbody>
                                     @forelse($categorias as $categoria)
                                         <tr>
-                                            <td>{{ $categoria->nome }}</td>
+                                            <td class="fw-bold">{{ $categoria->nome }}</td>
                                             <td>{{ $categoria->created_at->format('d/m/Y || H:i') ?? 'N/A' }}</td>
                                         </tr>
                                     @empty
